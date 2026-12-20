@@ -24,12 +24,13 @@
  a.pjl b{font-size:16px}
  a.pjl br{display:none}
  a.pjl>small:last-of-type{display:block;margin-top:4px}
- [data-encerra].cel-ic{width:44px;height:44px;padding:0;margin-top:6px;flex:none;border-radius:12px;font-size:20px;border:0;background:none;color:var(--soft)}
- .cel-fil{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:4px -16px 6px;padding:0 16px}
+ [data-encerra].cel-ic{width:44px;height:44px;padding:0;margin:4px 4px 0 0;flex:none;border-radius:12px;font-size:24px;font-weight:700;line-height:1;border:0;background:none;color:var(--ink);opacity:.7}
+ .cel-fil{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:4px -16px 6px;padding:0 32px 0 16px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .cel-fil::-webkit-scrollbar{display:none}
  .cel-fil button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14px}
  .cel-fil button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
  .cel-esc{display:none!important}
- .cel-inf{display:inline-grid;place-items:center;width:28px;height:28px;margin-left:4px;border-radius:50%;border:1px solid var(--line);font-size:13px;font-style:normal;color:var(--soft);vertical-align:middle;cursor:pointer;position:relative}
+ .cel-inf{display:inline-grid;place-items:center;width:30px;height:30px;margin-left:6px;border-radius:50%;border:1.5px solid var(--soft);font-size:15px;font-weight:700;font-style:normal;color:var(--soft);vertical-align:middle;cursor:pointer;position:relative}
  .cel-inf::before{content:'';position:absolute;inset:-8px}
  .cel-mais{display:none}.cel-mais.ab{display:block;margin-top:6px}
  .leg{display:flex;flex-wrap:wrap;gap:4px 14px}
@@ -45,4 +46,7 @@
  #celPull{position:fixed;left:50%;top:calc(6px + env(safe-area-inset-top));z-index:70;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;place-items:center;transform:translateY(-60px);transition:transform .15s;font-size:18px;color:var(--ink)}
  #celPull.gira{animation:celGira .8s linear infinite}
  @keyframes celGira{to{rotate:360deg}}
+ /* ciclo 3: texto secundário legível */
+ #main small{font-size:13px}
+ .leg{font-size:13px}
 }
