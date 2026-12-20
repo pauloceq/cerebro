@@ -13,12 +13,7 @@
  #irdia{display:none!important}
  #main .bar .bt{min-height:44px;min-width:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center}
  #dfil>summary{min-height:44px;display:flex;align-items:center}
- .cel-cl{-webkit-line-clamp:1!important}
 
- /* textos de ajuda: 2 linhas, toque para ler tudo */
- .cel-cl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;position:relative}
- .cel-cl::after{content:' mais';position:absolute;right:0;bottom:0;padding-left:28px;background:linear-gradient(90deg,transparent,var(--bg) 40%);color:var(--ink);font-weight:600}
- .cel-cl.ab{display:block;-webkit-line-clamp:unset}.cel-cl.ab::after{display:none}
 
  /* listas de links das páginas de espaço viram botões fáceis de tocar */
  .md li>a{display:inline-block;padding:5px 11px;margin:3px 0;border-radius:999px;background:var(--hov);text-decoration:none!important;line-height:1.35}
@@ -29,7 +24,16 @@
  a.pjl b{font-size:16px}
  a.pjl br{display:none}
  a.pjl>small:last-of-type{display:block;margin-top:4px}
- [data-encerra].cel-ic{height:36px;padding:0 12px;margin-top:10px;flex:none;border-radius:999px;font-size:13px;border:1px solid var(--line);background:none;color:var(--soft)}
+ [data-encerra].cel-ic{width:44px;height:44px;padding:0;margin-top:6px;flex:none;border-radius:12px;font-size:20px;border:0;background:none;color:var(--soft)}
+ .cel-fil{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:4px -16px 6px;padding:0 16px}
+ .cel-fil button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14px}
+ .cel-fil button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ .cel-esc{display:none!important}
+ .cel-inf{display:inline-grid;place-items:center;width:28px;height:28px;margin-left:4px;border-radius:50%;border:1px solid var(--line);font-size:13px;font-style:normal;color:var(--soft);vertical-align:middle;cursor:pointer;position:relative}
+ .cel-inf::before{content:'';position:absolute;inset:-8px}
+ .cel-mais{display:none}.cel-mais.ab{display:block;margin-top:6px}
+ .leg{display:flex;flex-wrap:wrap;gap:4px 14px}
+ .leg i{margin:0}
 
  /* mapa: altura de celular e os atalhos rolam de lado */
  #mapa{height:calc(100dvh - 300px)!important;min-height:340px!important;border-radius:16px;overscroll-behavior:contain}

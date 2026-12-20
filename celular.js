@@ -23,20 +23,43 @@
 
   function ajusta() {
     if (!cel()) return;
-    // texto de ajuda logo abaixo do título fica em 2 linhas
+    // texto de ajuda: fica a primeira frase (o resumo); o resto abre no (i)
     qq('#main .bar + p.soft').forEach(p => {
       if (p.dataset.cel || p.textContent.length < 120) return;
-      p.dataset.cel = '1'; p.classList.add('cel-cl'); p.title = 'Toque para ler tudo';
-      p.addEventListener('click', e => { if (!e.target.closest('a')) p.classList.toggle('ab'); });
+      p.dataset.cel = '1';
+      const h = p.innerHTML, k = h.indexOf('. ');
+      if (k < 0) return;
+      p.innerHTML = h.slice(0, k + 1) + ' <i class="cel-inf" role="button" tabindex="0" aria-label="Como funciona" aria-expanded="false">i</i><span class="cel-mais">' + h.slice(k + 2) + '</span>';
+      const i = p.querySelector('.cel-inf'), m = p.querySelector('.cel-mais');
+      i.addEventListener('click', () => { m.classList.toggle('ab'); i.setAttribute('aria-expanded', m.classList.contains('ab')); });
     });
+    // legenda do mapa: bolinha e texto juntos
+    qq('#main .leg').forEach(l => {
+      if (l.dataset.cel) return; l.dataset.cel = '1';
+      l.innerHTML = l.innerHTML.split('<i ').filter(Boolean).map(x => '<span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><i ' + x.trim() + '</span>').join('');
+    });
+    // projetos: filtros rápidos
+    if (location.hash === '#projetos' && !main.querySelector('.cel-fil') && main.querySelector('a.pjl')) {
+      const bar = main.querySelector('.bar + p.soft') || main.querySelector('.bar');
+      bar.insertAdjacentHTML('afterend', '<div class="cel-fil" role="group" aria-label="Filtrar projetos"><button class="on" data-f="">Todos</button><button data-f="sem">Sem próxima ação</button><button data-f="parado">Parados</button><button data-f="esp">Aguardando</button></div>');
+      const f = main.querySelector('.cel-fil');
+      f.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        f.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+        const t = { sem: 'sem próxima ação', parado: 'parado', esp: 'aguardando' }[b.dataset.f];
+        qq('#main a.pjl').forEach(a => a.parentElement.classList.toggle('cel-esc', !!t && !a.textContent.includes(t)));
+        qq('#main h2.sec').forEach(h => { let n = h.nextElementSibling, v = 0; while (n && n.tagName !== 'H2') { if (n.querySelector?.('a.pjl') && !n.classList.contains('cel-esc')) v++; n = n.nextElementSibling; } h.classList.toggle('cel-esc', !v); });
+      });
+    }
     qq('#main [data-encerra]').forEach(b => {
       if (b.classList.contains('cel-ic')) return;
-      b.classList.add('cel-ic'); b.textContent = 'Encerrar'; b.setAttribute('aria-label', 'Encerrar projeto');
+      b.classList.add('cel-ic'); b.textContent = '⋯'; b.setAttribute('aria-label', 'Encerrar projeto');
     });
   }
   let pend = false;
   new MutationObserver(() => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; ajusta(); titulo(); }); }).observe(main, { childList: true });
   ajusta(); titulo();
+  addEventListener('hashchange', () => { if (cel()) scrollTo(0, 0); });
 
   // ---------- arrastar de lado no dia: troca de dia
   let sx = null, sy = 0;

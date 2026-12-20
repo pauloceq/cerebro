@@ -26,7 +26,7 @@ button:disabled{opacity:.55;cursor:default}
 .md{max-width:68ch;font-size:16px;line-height:1.65}.md p,.md li{line-height:1.65}
 .pjl{display:block;padding:10px 6px;border-bottom:1px solid var(--ln,#3333);text-decoration:none;color:inherit;min-width:0}.pjl b{display:block}.pjl small{display:block;margin-top:2px}
 @media (max-width:760px){.recentes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.recentes a{flex:none;max-width:200px}}
-</style><script>try{document.documentElement.dataset.estilo=JSON.parse(localStorage.getItem('sc2-estilo3'))||'obsidiana'}catch{document.documentElement.dataset.estilo='blocos'}</script><link rel="stylesheet" href="celular.css?v=1"></head><body>
+</style><script>try{document.documentElement.dataset.estilo=JSON.parse(localStorage.getItem('sc2-estilo3'))||'obsidiana'}catch{document.documentElement.dataset.estilo='blocos'}</script><link rel="stylesheet" href="celular.css?v=2"></head><body>
 <style>
 #side{background:var(--bg);border-right:1px solid var(--line);height:100vh;height:100dvh;overflow-y:auto;padding:22px 10px 30px;position:sticky;top:0}
 #side h1{font-size:15px;font-weight:600;padding:0 10px 14px}
@@ -549,4 +549,4 @@ lado();const falha=t=>{if(!pronto){erro=t;desenha()}},t0=setTimeout(()=>falha('A
 (async()=>{desk=await window.claude?.use('desktop')||null;preparaDesk()})();
 (async()=>{baixar=await window.claude?.use('downloads')||null;if(baixar&&pronto&&!busy())desenha()})();
 (async()=>{dita=await window.claude?.use('dictation')||null;if(!dita)return;pintaD();dita.onFinal(({text})=>{const t=OUV==='ed'?ED?.ta:OUV;if(!t)return;const p=t.selectionStart;t.setRangeText(t.value?text:text.trimStart(),p,t.selectionEnd,'end');t.dispatchEvent(new Event('input',{bubbles:true}))});dita.onState(({state})=>{if(state==='idle')OUV=null;pintaD()})})();
-}</script><script src="celular.js?v=1"></script></body></html>
+}</script><script src="celular.js?v=2"></script></body></html>
