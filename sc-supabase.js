@@ -91,6 +91,7 @@
     todos: async (filtro = () => true) => { await pronto; await puxaTudo(); return [...cache.entries()].map(([id, d]) => ({ id, ...d })).filter(filtro); },
     lista: async () => { await pronto; await puxaTudo(); return [...cache.keys()]; },
     importa: async linhas => { await pronto; let n = 0; for (let i = 0; i < linhas.length; i += 50) { const { error } = await sb.from(T).upsert(linhas.slice(i, i + 50).map(r => ({ id: r.id, data: r.data }))); if (error) throw error; n += Math.min(50, linhas.length - i); } await puxaTudo(); avisa(); return n; },
+    atualiza: async () => { await pronto; await puxaTudo(); avisa(); },
     sai: () => sb.auth.signOut().then(() => location.reload()),
   };
 })();
