@@ -125,10 +125,21 @@
       F.querySelector('.sx-emo input').onchange = e => salva({ icone: e.target.value.trim() });
       F.querySelector('.sx-capaurl').onchange = e => { const v = e.target.value.trim(); if (!v || /^https:\/\//.test(v)) salva({ capa: v }); else X.aviso('O link precisa começar com https://'); };
     },
+    async paraRumo(id) {
+      const p = X.acha(id); if (!p) return;
+      if (p.rumo) { window.open('https://pauloceq.github.io/rumo/#hoje', '_blank', 'noopener'); return; }
+      if (!window.SC?.paraRumo) return X.aviso('O Rumo não está disponível aqui.');
+      try {
+        const link = location.origin + location.pathname + '#n-' + p.id;
+        const tid = await SC.paraRumo({ titulo: (p.icone ? p.icone + ' ' : '') + (p.titulo || 'Sem título'), d: p.prazo || '', link, pri: +p.pri || 0 });
+        X.grava(p.id, { rumo: tid, status: p.status || 'aberta' }); fecha(); X.desenha();
+        X.aviso('Tarefa criada no Rumo, com link para esta nota.');
+      } catch (er) { console.warn(er); X.aviso('Não deu para criar no Rumo agora. Tente de novo.'); }
+    },
     menu(id) {
       const p = X.acha(id); if (!p) return;
       const F = folha(`${p.icone ? E(p.icone) + ' ' : ''}${E(p.titulo || 'Sem título')}<small>${E([p.area, p.servico, p.empresa].filter(Boolean).join(' / ') || 'Caixa de entrada')}</small>`,
-        `<div class="sx-bloco">${it('copiaLink', '🔗', 'Copiar link')}</div><div class="sx-bloco">${it('subpagina', '＋', 'Nova subpágina')}${it('fav', p.fav ? '★' : '☆', p.fav ? 'Tirar dos favoritos' : 'Adicionar aos favoritos')}${it('duplicar', '⧉', 'Duplicar')}${it('mover', '↪', 'Mover para')}${it('visual', '🎨', 'Ícone, capa e fonte')}${it('copiaTexto', '📋', 'Copiar conteúdo')}${it('lixeira', '🗑', 'Mover para a lixeira', 'sx-perigo')}</div>`);
+        `<div class="sx-bloco">${it('copiaLink', '🔗', 'Copiar link')}${it('paraRumo', '✅', p.rumo ? 'Já está no Rumo' : 'Criar tarefa no Rumo')}</div><div class="sx-bloco">${it('subpagina', '＋', 'Nova subpágina')}${it('fav', p.fav ? '★' : '☆', p.fav ? 'Tirar dos favoritos' : 'Adicionar aos favoritos')}${it('duplicar', '⧉', 'Duplicar')}${it('mover', '↪', 'Mover para')}${it('visual', '🎨', 'Ícone, capa e fonte')}${it('copiaTexto', '📋', 'Copiar conteúdo')}${it('lixeira', '🗑', 'Mover para a lixeira', 'sx-perigo')}</div>`);
       F.onclick = e => { const b = e.target.closest('[data-sx]'); if (b) A[b.dataset.sx](p.id); };
     },
   };
@@ -141,7 +152,7 @@
   // botões do menu "Mais" da nota
   X.ACT.mapaCheio = () => { document.body.classList.toggle('mapa-cheio'); if (document.body.classList.contains('mapa-cheio') && !q('#mapaSai')) document.body.insertAdjacentHTML('beforeend', '<button id="mapaSai" data-go="mapaCheio" aria-label="Sair da tela cheia">✕ Fechar mapa</button>'); else q('#mapaSai')?.remove(); X.desenha(); };
   addEventListener('hashchange', () => { if (document.body.classList.contains('mapa-cheio') && X.rota()[0] !== 'mapa') { document.body.classList.remove('mapa-cheio'); q('#mapaSai')?.remove(); } });
-  for (const k of ['subpagina', 'duplicar', 'mover', 'copiaLink', 'copiaTexto', 'visual', 'lixeira']) X.ACT[k] = () => { const r = nota(); if (r) { const m = q('#men'); if (m) m.open = false; A[k](r.id); } };
+  for (const k of ['subpagina', 'duplicar', 'mover', 'copiaLink', 'copiaTexto', 'visual', 'lixeira', 'paraRumo']) X.ACT[k] = () => { const r = nota(); if (r) { const m = q('#men'); if (m) m.open = false; A[k](r.id); } };
   // ⋯ e + na lateral
   document.addEventListener('click', e => {
     const m = e.target.closest('[data-sxm]'), p = e.target.closest('[data-sxp]');
@@ -247,7 +258,7 @@
     <label>Etiqueta<select data-bf="tag"><option value="">Todas</option>${tags.map(t => `<option value="${E(t)}" ${f.tag === t ? 'selected' : ''}>#${E(t)}</option>`).join('')}</select></label></div>
     <details class="bs-cols"><summary>Colunas (${cols.length})</summary>${COLS.map(([k, n]) => `<label><input type="checkbox" data-bc="${k}" ${cols.includes(k) ? 'checked' : ''}> ${n}</label>`).join('')}</details>
     <p class="soft sm">${L.length} ${L.length === 1 ? 'nota' : 'notas'}</p>
-    <div class="bs-tab"><table><thead><tr>${th('titulo', 'Nome')}${cols.map(c => th(c, COLS.find(x => x[0] === c)[1])).join('')}</tr></thead><tbody>${L.slice(0, 500).map(r => `<tr><td><a href="#n-${E(r.id)}">${r.icone ? E(r.icone) + ' ' : ''}${E(r.titulo || 'Sem título')}</a></td>${cols.map(c => `<td>${E(mostra(r, c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="bs-tab"><table><thead><tr>${th('titulo', 'Nome')}${cols.map(c => th(c, COLS.find(x => x[0] === c)[1])).join('')}</tr></thead><tbody>${L.slice(0, 500).map(r => `<tr><td><a href="#n-${E(r.id)}">${r.icone ? E(r.icone) + ' ' : ''}${E(r.titulo || 'Sem título')}</a></td>${cols.map(c => `<td data-l="${E(COLS.find(x => x[0] === c)[1])}">${E(mostra(r, c)) || '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     <p style="margin-top:18px"><button class="bt sm sx-perigo" data-bs="apaga">Mover base para a lixeira</button></p>`;
   };
   document.addEventListener('click', e => {
@@ -386,6 +397,7 @@
   body.mapa-cheio #mapa{position:fixed!important;inset:0;width:100vw!important;height:100dvh!important;max-height:none!important;z-index:85;background:var(--bg);margin:0!important;border-radius:0!important}
   #mapaSai{position:fixed;z-index:86;top:calc(12px + env(safe-area-inset-top));right:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;box-shadow:0 6px 20px #0003;cursor:pointer}
   #br mark{background:color-mix(in srgb,#f5c542 55%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+  @media (max-width:760px){.bs-tab{border:0;overflow:visible}.bs-tab thead{display:none}.bs-tab table,.bs-tab tbody{display:block}.bs-tab tr{display:flex;flex-wrap:wrap;gap:2px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.bs-tab td{border:0;padding:0;white-space:normal;max-width:none;font-size:13px;color:var(--soft)}.bs-tab td:first-child{flex-basis:100%;font-size:15px;color:var(--ink);margin-bottom:2px}.bs-tab td:not(:first-child)::before{content:attr(data-l) ': ';opacity:.8}}
   .rc-tit{font-size:13px;color:var(--soft);margin:8px 2px 6px}
   .recentes.rc-cards{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 0 6px;scrollbar-width:thin}
   .recentes.rc-cards a.rc-card{flex:none;width:150px;height:150px;scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);color:var(--ink);text-decoration:none;padding:0;max-width:none;font-size:14px;position:relative}

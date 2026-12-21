@@ -92,6 +92,15 @@
     lista: async () => { await pronto; await puxaTudo(); return [...cache.keys()]; },
     importa: async linhas => { await pronto; let n = 0; for (let i = 0; i < linhas.length; i += 50) { const { error } = await sb.from(T).upsert(linhas.slice(i, i + 50).map(r => ({ id: r.id, data: r.data }))); if (error) throw error; n += Math.min(50, linhas.length - i); } await puxaTudo(); avisa(); return n; },
     atualiza: async () => { await pronto; await puxaTudo(); avisa(); },
+    // Cria uma tarefa no Rumo ligada a esta nota (o campo Contexto da tarefa abre a nota de volta)
+    paraRumo: async ({ titulo, d = '', link = '', pri = 0 }) => {
+      await pronto;
+      const id = 'sc' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const data = { t: titulo, n: '', l: '', d, h: '', rep: '', pri, tags: [], sub: [], st: 0, cr: new Date().toISOString(), lemb: '', link };
+      const { error } = await sb.from('rumo_itens').insert({ id, k: 'tarefa', data, apagado: false });
+      if (error) throw error;
+      return id;
+    },
     sai: () => sb.auth.signOut().then(() => location.reload()),
   };
 })();
