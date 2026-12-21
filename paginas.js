@@ -280,7 +280,7 @@
   };
   const cartao = k => {
     const n = k.nota && X.acha(k.nota);
-    const corpo = k.nota ? (n ? `<a href="#n-${E(n.id)}" class="cv-nt">${n.icone ? E(n.icone) + ' ' : '📄 '}${E(n.titulo || 'Sem título')}</a><div class="cv-tx">${E((n.texto || '').replace(/\s+/g, ' ').slice(0, 160))}</div>` : '<div class="cv-tx soft">Nota apagada</div>') : `<textarea data-cvk="${E(k.id)}" placeholder="Escreva aqui">${E(k.texto || '')}</textarea>`;
+    const corpo = k.nota ? (n ? `<a href="#n-${E(n.id)}" class="cv-nt">${n.icone ? E(n.icone) + ' ' : '📄 '}${E(n.titulo || 'Sem título')}</a><div class="cv-tx">${E((n.texto || '').replace(/\[\[(.+?)\]\]/g, '$1').replace(/^#{1,6}\s+/gm, '').replace(/^\s*[-*]\s+\[( |x)\]\s*/gim, (m, x) => x.trim() ? '☑ ' : '☐ ').replace(/^\s*[-*]\s+/gm, '• ').replace(/[*_`>]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 160))}</div>` : '<div class="cv-tx soft">Nota apagada</div>') : `<textarea data-cvk="${E(k.id)}" placeholder="Escreva aqui">${E(k.texto || '')}</textarea>`;
     return `<div class="cv-card ${CV.sel === k.id ? 'on' : ''} ${CV.de === k.id ? 'de' : ''}" data-cv="${E(k.id)}" style="left:${k.x}px;top:${k.y}px;width:${k.w || 220}px;${k.cor ? '--cc:' + E(k.cor) : ''}"><div class="cv-pega" data-pega="${E(k.id)}"></div>${corpo}</div>`;
   };
   const cvAtual = () => { const r = X.acha(X.rota()[1]); return r && r.tipo === 'Canvas' ? r : null; };
@@ -379,6 +379,8 @@
   .sx-subs{margin-top:14px}.sx-sub{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:inherit;text-decoration:none}.sx-sub:hover{background:var(--hov)}.sx-sub span:nth-child(2){flex:1;font-weight:500}.sx-sub small{color:var(--soft)}.sx-nsub{margin-top:4px}
   .sx-lx{grid-template-columns:auto minmax(0,1fr) auto !important;align-items:center}.sx-lx small{display:block;color:var(--soft)}.sx-lxb{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
   .bq-f{display:flex;gap:6px;flex-wrap:wrap;margin:8px 2px 4px}.bq-f button{border:1px solid var(--line);background:none;color:var(--soft);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:32px}.bq-f button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  @media (max-width:760px){.sem section.livre:not(.hj){display:flex;align-items:center;gap:10px;min-height:0;padding-top:6px;padding-bottom:6px}.sem section.livre:not(.hj) h3{margin:0;flex:1;font-weight:500;opacity:.75}.sem section.livre:not(.hj) h3::after{content:' · livre';font-weight:400;font-size:12px}.sem section.livre:not(.hj) button{margin:0}}
+  html[data-estilo] body.larga #main{max-width:min(1240px,calc(100% - 28px))}
   .rc-tit{font-size:13px;color:var(--soft);margin:8px 2px 6px}
   .recentes.rc-cards{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 0 6px;scrollbar-width:thin}
   .recentes.rc-cards a.rc-card{flex:none;width:150px;height:150px;scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);color:var(--ink);text-decoration:none;padding:0;max-width:none;font-size:14px;position:relative}
