@@ -552,4 +552,4 @@ lado();const falha=t=>{if(!pronto){erro=t;desenha()}},t0=setTimeout(()=>falha('A
 (async()=>{baixar=await window.claude?.use('downloads')||null;if(baixar&&pronto&&!busy())desenha()})();
 (async()=>{dita=await window.claude?.use('dictation')||null;if(!dita)return;pintaD();dita.onFinal(({text})=>{const t=OUV==='ed'?ED?.ta:OUV;if(!t)return;const p=t.selectionStart;t.setRangeText(t.value?text:text.trimStart(),p,t.selectionEnd,'end');t.dispatchEvent(new Event('input',{bubbles:true}))});dita.onState(({state})=>{if(state==='idle')OUV=null;pintaD()})})();
 window.SCX={get R(){return R},set R(v){R=v},acha,cria,grava,apaga,notas,todas,filhas,desenha,vai,rota,E,ic,hoje,nid,arvore,plana,esp,aberto,pref,aviso,V,ACT,CORES,AR,curta,norm,slug,lado,lin,corpo,tagsDe,TIPOS,nova,get pronto(){return pronto},get ctx(){return G.ctx}};
-}</script><script src="celular.js?v=3"></script><script src="menu.js?v=2"></script><script src="paginas.js?v=8"></script></body></html>
+}</script><script src="celular.js?v=3"></script><script src="menu.js?v=2"></script><script src="paginas.js?v=9"></script></body></html>

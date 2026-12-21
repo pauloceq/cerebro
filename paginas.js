@@ -34,11 +34,15 @@
   // ---------- folha de opções (como a do Notion no celular) ----------
   const folha = (titulo, corpo) => {
     fecha();
-    document.body.insertAdjacentHTML('beforeend', `<div id="sxV"></div><div id="sxF" role="dialog" aria-label="${E(titulo)}"><div class="sx-alca"></div><div class="sx-ft">${titulo}</div><div class="sx-fc">${corpo}</div></div>`);
+    folha.volta = document.activeElement;
+    document.body.insertAdjacentHTML('beforeend', `<div id="sxV"></div><div id="sxF" role="dialog" aria-modal="true" tabindex="-1" aria-label="${E(titulo.replace(/<[^>]+>/g, ''))}"><div class="sx-alca"></div><div class="sx-ft">${titulo}</div><div class="sx-fc">${corpo}</div></div>`);
     q('#sxV').onclick = fecha;
+    setTimeout(() => { const f = q('#sxF'); if (f && !f.contains(document.activeElement)) (f.querySelector('input,button') || f).focus(); }, 30);
     return q('#sxF');
   };
-  const fecha = () => { q('#sxV')?.remove(); q('#sxF')?.remove(); };
+  const fecha = () => { const tinha = !!q('#sxF'); q('#sxV')?.remove(); q('#sxF')?.remove(); if (tinha && folha.volta?.isConnected) try { folha.volta.focus(); } catch (_) {} };
+  // Tab fica dentro da folha aberta
+  addEventListener('keydown', e => { const f = q('#sxF'); if (!f || e.key !== 'Tab') return; const L = [...f.querySelectorAll('button,input,select,textarea,a[href]')].filter(x => !x.disabled && x.offsetParent); if (!L.length) return; const a = L[0], z = L[L.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } });
   addEventListener('keydown', e => { if (e.key === 'Escape' && q('#sxF')) fecha(); });
   const it = (go, ic, t, cls = '') => `<button class="sx-it ${cls}" data-sx="${go}"><span>${ic}</span><span>${t}</span></button>`;
 
@@ -398,6 +402,8 @@
   #mapaSai{position:fixed;z-index:86;top:calc(12px + env(safe-area-inset-top));right:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;box-shadow:0 6px 20px #0003;cursor:pointer}
   #br mark{background:color-mix(in srgb,#f5c542 55%,transparent);color:inherit;border-radius:3px;padding:0 1px}
   @media (max-width:760px){.bs-tab{border:0;overflow:visible}.bs-tab thead{display:none}.bs-tab table,.bs-tab tbody{display:block}.bs-tab tr{display:flex;flex-wrap:wrap;gap:2px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.bs-tab td{border:0;padding:0;white-space:normal;max-width:none;font-size:13px;color:var(--soft)}.bs-tab td:first-child{flex-basis:100%;font-size:15px;color:var(--ink);margin-bottom:2px}.bs-tab td:not(:first-child)::before{content:attr(data-l) ': ';opacity:.8}}
+  html body .late,html body .rmapa .late b{color:light-dark(#cf3439,#ff7b7b)!important}
+  :focus-visible{outline:2px solid var(--acc,#7c4dff);outline-offset:2px}
   .rc-tit{font-size:13px;color:var(--soft);margin:8px 2px 6px}
   .recentes.rc-cards{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 0 6px;scrollbar-width:thin}
   .recentes.rc-cards a.rc-card{flex:none;width:150px;height:150px;scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);color:var(--ink);text-decoration:none;padding:0;max-width:none;font-size:14px;position:relative}
