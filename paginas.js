@@ -404,6 +404,7 @@
   @media (max-width:760px){.bs-tab{border:0;overflow:visible}.bs-tab thead{display:none}.bs-tab table,.bs-tab tbody{display:block}.bs-tab tr{display:flex;flex-wrap:wrap;gap:2px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.bs-tab td{border:0;padding:0;white-space:normal;max-width:none;font-size:13px;color:var(--soft)}.bs-tab td:first-child{flex-basis:100%;font-size:15px;color:var(--ink);margin-bottom:2px}.bs-tab td:not(:first-child)::before{content:attr(data-l) ': ';opacity:.8}}
   html body .late,html body .rmapa .late b{color:light-dark(#cf3439,#ff7b7b)!important}
   :focus-visible{outline:2px solid var(--acc,#7c4dff);outline-offset:2px}
+  .sx-rumo{font-size:11px;font-weight:600;color:light-dark(#2463eb,#8fb0ff);border:1px solid currentColor;border-radius:999px;padding:0 6px;margin-left:4px;vertical-align:1px;white-space:nowrap}
   .rc-tit{font-size:13px;color:var(--soft);margin:8px 2px 6px}
   .recentes.rc-cards{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 0 6px;scrollbar-width:thin}
   .recentes.rc-cards a.rc-card{flex:none;width:150px;height:150px;scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);color:var(--ink);text-decoration:none;padding:0;max-width:none;font-size:14px;position:relative}
@@ -440,5 +441,8 @@
   try { const v = window.SC_VIS; if (Array.isArray(v)) v.push(['arquivos', 'Explorador de arquivos'], ['bases', 'Bases'], ['canvas', 'Canvas'], ['lixeira', 'Lixeira']); } catch (_) {}
   // demorou para abrir: diz o que está acontecendo e oferece tentar de novo
   setTimeout(() => { if (!X.pronto) { const m = document.getElementById('main'); if (m) m.innerHTML = `<div class="vz" role="status"><p>Ainda carregando suas notas… A conexão pode estar lenta.</p><p class="sm soft">Nada do que você escreveu neste aparelho se perde.</p><button class="go" onclick="location.reload()">Tentar de novo</button></div>`; } }, 10000);
+  // tarefas do cérebro que já estão no Rumo ganham um selo
+  const selos = () => { if (!['fazer', 'projetos', 'dia', 'notas'].includes(X.rota()[0])) return; for (const a of qq('#main a[href^="#n-"]')) { if (a.dataset.sx) continue; a.dataset.sx = '1'; const r = X.acha(a.getAttribute('href').slice(3)); if (r && r.rumo) a.insertAdjacentHTML('beforeend', ' <span class="sx-rumo" title="Esta tarefa está no Rumo">✓ Rumo</span>'); } };
+  new MutationObserver(() => { clearTimeout(selos.t); selos.t = setTimeout(selos, 30); }).observe(document.getElementById('main') || document.body, { childList: true, subtree: false });
   if (X.pronto) X.desenha();
 })();
