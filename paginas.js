@@ -438,5 +438,7 @@
 
   // entradas no menu ⋯ do cérebro, se ele estiver carregado
   try { const v = window.SC_VIS; if (Array.isArray(v)) v.push(['arquivos', 'Explorador de arquivos'], ['bases', 'Bases'], ['canvas', 'Canvas'], ['lixeira', 'Lixeira']); } catch (_) {}
+  // demorou para abrir: diz o que está acontecendo e oferece tentar de novo
+  setTimeout(() => { if (!X.pronto) { const m = document.getElementById('main'); if (m) m.innerHTML = `<div class="vz" role="status"><p>Ainda carregando suas notas… A conexão pode estar lenta.</p><p class="sm soft">Nada do que você escreveu neste aparelho se perde.</p><button class="go" onclick="location.reload()">Tentar de novo</button></div>`; } }, 10000);
   if (X.pronto) X.desenha();
 })();
