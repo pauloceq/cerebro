@@ -20,7 +20,7 @@
     sai: ic('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/>'),
     seta: ic('<path d="m9 6 6 6-6 6"/>'), volta: ic('<path d="m15 6-6 6 6 6"/>'), ok: ic('<path d="m5 12 4.5 4.5L19 7"/>'),
   };
-  const VIS = [['mapa', 'Mapa'], ['hoje', 'Hoje'], ['fazer', 'A fazer'], ['projetos', 'Projetos'], ['agenda', 'Agenda'], ['notas', 'Todas as notas'], ['pessoas', 'Pessoas'], ['semana', 'Revisão da semana'], ['insights', 'Insights'], ['habitos', 'Hábitos'], ['financas', 'Finanças']];
+  const VIS = [['mapa', 'Mapa'], ['hoje', 'Hoje'], ['fazer', 'A fazer'], ['projetos', 'Projetos'], ['agenda', 'Agenda'], ['notas', 'Todas as notas'], ['pessoas', 'Pessoas'], ['semana', 'Revisão da semana'], ['insights', 'Insights'], ['habitos', 'Hábitos'], ['financas', 'Finanças'], ['arquivos', 'Explorador de arquivos'], ['bases', 'Bases'], ['canvas', 'Canvas'], ['lixeira', 'Lixeira']];
   const css = document.createElement('style');
   css.textContent = `
   .cm-bt{width:42px;height:42px;border-radius:12px;border:0;background:none;color:var(--ink);display:grid;place-items:center;flex:none;cursor:pointer}
