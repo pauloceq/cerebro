@@ -274,7 +274,7 @@
     document.body.classList.add('larga');
     setTimeout(pintaSetas, 0);
     return `<p class="cam"><a href="#canvas">Canvas</a></p><div class="bar"><input class="tit bs-tit" data-cvt="1" value="${E(c.titulo || '')}" placeholder="Sem título" aria-label="Nome do canvas"></div>
-    <div class="cv-bar"><button class="bt" data-cva="texto">＋ Cartão</button><button class="bt" data-cva="nota">＋ Nota</button><button class="bt ${CV.modo === 'liga' ? 'on' : ''}" data-cva="liga">↗ ${CV.modo === 'liga' ? (CV.de ? 'Toque no destino' : 'Toque na origem') : 'Ligar'}</button><button class="bt" data-cva="apaga" ${CV.sel ? '' : 'disabled'}>🗑 Apagar</button><span class="cv-z"><button class="bt" data-cva="menos" aria-label="Diminuir">−</button><button class="bt" data-cva="mais" aria-label="Aumentar">＋</button></span></div>
+    <div class="cv-bar"><button class="bt" data-cva="texto">＋ Cartão</button><button class="bt" data-cva="nota">＋ Nota</button><button class="bt ${CV.modo === 'liga' ? 'on' : ''}" data-cva="liga">↗ ${CV.modo === 'liga' ? (CV.de ? 'Toque no destino' : 'Toque na origem') : 'Ligar'}</button><button class="bt" data-cva="apaga" ${CV.sel ? '' : 'disabled'}>🗑 Apagar</button><span class="cv-z"><button class="bt" data-cva="caber" aria-label="Mostrar tudo" title="Mostrar tudo">⤢</button><button class="bt" data-cva="menos" aria-label="Diminuir">−</button><button class="bt" data-cva="mais" aria-label="Aumentar">＋</button></span></div>
     <div class="cv-area" id="cvA"><div class="cv-palco" id="cvP" style="transform:scale(${CV.zoom})"><svg class="cv-svg" id="cvS" width="4000" height="3000"></svg>${(c.cartoes || []).map(k => cartao(k)).join('')}</div></div>
     <p class="soft sm">Arraste pela barra de cima de cada cartão. Em “Ligar”, toque num cartão e depois em outro. Toque numa seta para apagá-la.</p>`;
   };
@@ -306,6 +306,7 @@
       else if (a === 'nota') escolheNota(c);
       else if (a === 'liga') { CV.modo = CV.modo === 'liga' ? '' : 'liga'; CV.de = ''; X.desenha(); }
       else if (a === 'apaga' && CV.sel) { const id = CV.sel, antes = { cartoes: c.cartoes, setas: c.setas || [] }; c.cartoes = c.cartoes.filter(k => k.id !== id); c.setas = (c.setas || []).filter(l => l.de !== id && l.para !== id); CV.sel = ''; X.grava(c.id, { cartoes: c.cartoes, setas: c.setas }); X.desenha(); X.aviso('Cartão apagado.', () => { Object.assign(c, antes); X.grava(c.id, antes); X.desenha(); }); }
+      else if (a === 'caber') { const K = c.cartoes || [], ar = q('#cvA'); if (!K.length || !ar) return; const x0 = Math.min(...K.map(k => k.x)), y0 = Math.min(...K.map(k => k.y)), x1 = Math.max(...K.map(k => k.x + (k.w || 220))), y1 = Math.max(...K.map(k => k.y + 160)); CV.zoom = Math.max(.3, Math.min(1.5, +Math.min((ar.clientWidth - 30) / (x1 - x0), (ar.clientHeight - 30) / (y1 - y0)).toFixed(2))); q('#cvP').style.transform = `scale(${CV.zoom})`; ar.scrollTo(x0 * CV.zoom - 15, y0 * CV.zoom - 15); }
       else if (a === 'mais' || a === 'menos') { CV.zoom = Math.min(2, Math.max(.4, +(CV.zoom + (a === 'mais' ? .2 : -.2)).toFixed(1))); q('#cvP').style.transform = `scale(${CV.zoom})`; }
       return;
     }
@@ -377,6 +378,7 @@
   #main:has(.fonte-mono) :is(.tit,.ed,.md){font-family:ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace}
   .sx-subs{margin-top:14px}.sx-sub{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:inherit;text-decoration:none}.sx-sub:hover{background:var(--hov)}.sx-sub span:nth-child(2){flex:1;font-weight:500}.sx-sub small{color:var(--soft)}.sx-nsub{margin-top:4px}
   .sx-lx{grid-template-columns:auto minmax(0,1fr) auto !important;align-items:center}.sx-lx small{display:block;color:var(--soft)}.sx-lxb{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .bq-f{display:flex;gap:6px;flex-wrap:wrap;margin:8px 2px 4px}.bq-f button{border:1px solid var(--line);background:none;color:var(--soft);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:32px}.bq-f button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   .rc-tit{font-size:13px;color:var(--soft);margin:8px 2px 6px}
   .recentes.rc-cards{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 0 6px;scrollbar-width:thin}
   .recentes.rc-cards a.rc-card{flex:none;width:150px;height:150px;scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);color:var(--ink);text-decoration:none;padding:0;max-width:none;font-size:14px;position:relative}
