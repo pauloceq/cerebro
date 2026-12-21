@@ -208,7 +208,7 @@
     <div class="ex-bar"><button class="bt" data-exa="nota" title="Nova nota">✎ Nova nota</button><button class="bt" data-exa="pasta" title="Nova pasta">＋📁 Nova pasta</button>
     <label class="bt ex-ord">⇅ <select data-exa="ord" aria-label="Ordenar">${[['nome', 'Nome (A–Z)'], ['mod', 'Modificadas'], ['cri', 'Criadas']].map(([k, n]) => `<option value="${k}" ${ex.ord === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
     <button class="bt" data-exa="recolhe" title="Recolher tudo">⇕ Recolher tudo</button></div>
-    <p class="soft sm">${s ? `Pasta selecionada: <b>${E([s.a, s.s, s.e].filter(Boolean).join(' / '))}</b>. Nova nota e nova pasta entram aqui.` : 'Toque numa pasta para escolher onde criar.'}</p>
+    <p class="soft sm">${s ? `Pasta selecionada: <b>${E([s.a, s.s, s.e].filter(Boolean).join(' / '))}</b>. Nova nota e nova pasta entram aqui.` : 'Escolha uma pasta: a nova nota ou pasta entra nela.'}</p>
     ${ex.nova ? `<form class="ex-form" data-exf="1"><input name="n" placeholder="Nome da pasta" required aria-label="Nome da pasta"><button class="go">Criar</button><button type="button" class="bt" data-exa="cancela">Cancelar</button></form>` : ''}
     <div class="ex-arv">${X.arvore().map(n => linhaPasta(n, 0)).join('')}</div>`;
   };
