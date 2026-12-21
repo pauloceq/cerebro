@@ -139,6 +139,8 @@
     X.desenha(); X.aviso('Página restaurada.');
   };
   // botões do menu "Mais" da nota
+  X.ACT.mapaCheio = () => { document.body.classList.toggle('mapa-cheio'); if (document.body.classList.contains('mapa-cheio') && !q('#mapaSai')) document.body.insertAdjacentHTML('beforeend', '<button id="mapaSai" data-go="mapaCheio" aria-label="Sair da tela cheia">✕ Fechar mapa</button>'); else q('#mapaSai')?.remove(); X.desenha(); };
+  addEventListener('hashchange', () => { if (document.body.classList.contains('mapa-cheio') && X.rota()[0] !== 'mapa') { document.body.classList.remove('mapa-cheio'); q('#mapaSai')?.remove(); } });
   for (const k of ['subpagina', 'duplicar', 'mover', 'copiaLink', 'copiaTexto', 'visual', 'lixeira']) X.ACT[k] = () => { const r = nota(); if (r) { const m = q('#men'); if (m) m.open = false; A[k](r.id); } };
   // ⋯ e + na lateral
   document.addEventListener('click', e => {
@@ -381,6 +383,9 @@
   .bq-f{display:flex;gap:6px;flex-wrap:wrap;margin:8px 2px 4px}.bq-f button{border:1px solid var(--line);background:none;color:var(--soft);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:32px}.bq-f button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   @media (max-width:760px){.sem section.livre:not(.hj){display:flex;align-items:center;gap:10px;min-height:0;padding-top:6px;padding-bottom:6px}.sem section.livre:not(.hj) h3{margin:0;flex:1;font-weight:500;opacity:.75}.sem section.livre:not(.hj) h3::after{content:' · livre';font-weight:400;font-size:12px}.sem section.livre:not(.hj) button{margin:0}}
   html[data-estilo] body.larga #main{max-width:min(1240px,calc(100% - 28px))}
+  body.mapa-cheio #mapa{position:fixed!important;inset:0;width:100vw!important;height:100dvh!important;max-height:none!important;z-index:85;background:var(--bg);margin:0!important;border-radius:0!important}
+  #mapaSai{position:fixed;z-index:86;top:calc(12px + env(safe-area-inset-top));right:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;box-shadow:0 6px 20px #0003;cursor:pointer}
+  #br mark{background:color-mix(in srgb,#f5c542 55%,transparent);color:inherit;border-radius:3px;padding:0 1px}
   .rc-tit{font-size:13px;color:var(--soft);margin:8px 2px 6px}
   .recentes.rc-cards{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 0 6px;scrollbar-width:thin}
   .recentes.rc-cards a.rc-card{flex:none;width:150px;height:150px;scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);color:var(--ink);text-decoration:none;padding:0;max-width:none;font-size:14px;position:relative}
